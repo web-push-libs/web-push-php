@@ -59,7 +59,7 @@ class VAPID
         }
 
         if (isset($vapid['pem'])) {
-            $jwk = JWKFactory::createFromKey($vapid['pem']);
+            $jwk = (new JWKFactory())->fromKey($vapid['pem']);
             if ($jwk->get('kty') !== 'EC' || !$jwk->has('d') || !$jwk->has('x') || !$jwk->has('y')) {
                 throw new \ErrorException('[VAPID] Invalid PEM data.');
             }
@@ -156,7 +156,6 @@ class VAPID
         $jwsCompactSerializer = new CompactSerializer();
         $jwsBuilder = new JWSBuilder(new AlgorithmManager([new ES256()]));
         $jws = $jwsBuilder
-            ->create()
             ->withPayload($jwtPayload)
             ->addSignature($jwk, $header)
             ->build();
@@ -189,7 +188,7 @@ class VAPID
      */
     public static function createVapidKeys(): array
     {
-        $jwk = JWKFactory::createECKey('P-256');
+        $jwk = (new JWKFactory())->ec('P-256');
 
         $binaryPublicKey = hex2bin(Utils::serializePublicKeyFromJWK($jwk));
         if (!$binaryPublicKey) {
