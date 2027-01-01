@@ -40,7 +40,7 @@
     "psr/log": "^2.0|^3.0",
     "spomky-labs/base64url": "^2.0.4",
     "symfony/polyfill-php83": "^1.33",
-    "web-token/jwt-library": "^4.3"
+    "web-token/jwt-library": "^4.4|^5.0"
   },
   "suggest": {
     "ext-bcmath": "Optional for performance.",
